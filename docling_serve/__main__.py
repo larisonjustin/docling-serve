@@ -533,8 +533,15 @@ def rq_worker() -> Any:
         enable_metrics=docling_serve_settings.otel_enable_metrics,
         enable_otlp_metrics=docling_serve_settings.otel_enable_otlp_metrics,
     )
+    max_idle_time = docling_serve_settings.eng_rq_worker_max_idle_time
+    if max_idle_time is not None:
+        logger.info(
+            "RQ worker %s exits after %d seconds without a job.",
+            worker.name,
+            max_idle_time,
+        )
     try:
-        worker.work()
+        worker.work(max_idle_time=max_idle_time)
     finally:
         if meter_provider is not None:
             meter_provider.shutdown()

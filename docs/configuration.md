@@ -353,6 +353,7 @@ The following table describes the options to configure the Docling Serve RQ engi
 | `DOCLING_SERVE_ENG_RQ_REDIS_GATE_STATUS_POLL_WAIT_TIMEOUT` | `5.0` | Same as `DOCLING_SERVE_ENG_RQ_REDIS_GATE_WAIT_TIMEOUT`, for the status polling requests. |
 | `DOCLING_SERVE_ENG_RQ_ZOMBIE_REAPER_INTERVAL` | `300.0` | Seconds between two runs of the cleanup that drops finished tasks from the in-memory task tracking of a docling-serve process. |
 | `DOCLING_SERVE_ENG_RQ_ZOMBIE_REAPER_MAX_AGE` | `3600.0` | Seconds after which a finished task is dropped from the in-memory task tracking by that cleanup. |
+| `DOCLING_SERVE_ENG_RQ_WORKER_MAX_IDLE_TIME` | `None` | Seconds an `rq-worker` process waits without a job before it exits with status `0`; if not set, it waits for jobs forever. |
 
 **Scaling Recommendations for RQ Engine:**
 

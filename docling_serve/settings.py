@@ -219,6 +219,7 @@ class DoclingServeSettings(BaseSettings):
     eng_rq_redis_gate_status_poll_wait_timeout: float = 5.0
     eng_rq_zombie_reaper_interval: float = 300.0
     eng_rq_zombie_reaper_max_age: float = 3600.0
+    eng_rq_worker_max_idle_time: Optional[int] = Field(default=None, gt=0)
     # Fair Ray engine
     # Redis Configuration
     eng_ray_redis_url: str = ""
