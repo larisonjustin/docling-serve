@@ -61,10 +61,12 @@ def test_rq_worker_passes_generic_presigned_config(monkeypatch):
     captured: dict[str, object] = {}
 
     class _Worker:
+        name = "w"
+
         def __init__(self, *_args, **kwargs):
             captured.update(kwargs)
 
-        def work(self):
+        def work(self, **_kwargs):
             return None
 
     monkeypatch.setattr(logging_config, "setup_logging", lambda **_kwargs: None)
